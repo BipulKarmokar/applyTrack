@@ -133,9 +133,36 @@ Recommended free deployment path:
 
 1. Host the Laravel app on Koyeb Free.
 2. Use Supabase Free Postgres for the production database.
-3. Set production environment variables in Koyeb.
-4. Run migrations with `php artisan migrate --force`.
-5. Build frontend assets with `npm run build`.
+3. Deploy from GitHub using the included `Dockerfile`.
+4. Set production environment variables in Koyeb.
+5. Let the container run migrations on startup through `docker/entrypoint.sh`.
+
+Required Koyeb environment variables:
+
+```env
+APP_NAME=ApplyTrack
+APP_ENV=production
+APP_KEY=base64:your-generated-key
+APP_DEBUG=false
+APP_URL=https://your-koyeb-app.koyeb.app
+
+DB_CONNECTION=pgsql
+DB_HOST=your-supabase-pooler-host
+DB_PORT=5432
+DB_DATABASE=postgres
+DB_USERNAME=postgres.your-project-ref
+DB_PASSWORD=your-supabase-password
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+FILESYSTEM_DISK=local
+LOG_CHANNEL=stderr
+RUN_MIGRATIONS=true
+RUN_SEEDER=false
+```
+
+Set `RUN_SEEDER=true` only for the first demo deployment if you want the seeded demo account created automatically. After the first successful seed, set it back to `false` before redeploying.
 
 Important production note: free app hosts usually have non-persistent local filesystems. For a stronger production setup, attachment files should move to object storage such as Supabase Storage or S3 while keeping metadata in the database.
 

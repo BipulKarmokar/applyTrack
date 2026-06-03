@@ -1,11 +1,14 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/vue-starter-kit",
+    "name": "bipulkarmokar/applytrack",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "A Laravel and Vue job application tracking dashboard.",
     "keywords": [
         "laravel",
-        "framework"
+        "vue",
+        "inertia",
+        "job-tracker",
+        "crm"
     ],
     "license": "MIT",
     "require": {
