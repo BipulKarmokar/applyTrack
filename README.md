@@ -129,22 +129,22 @@ Attachment metadata is stored in the database. File download and delete actions 
 
 ## Deployment Notes
 
-Recommended free deployment path:
+Recommended deployment path:
 
-1. Host the Laravel app on Koyeb Free.
+1. Host the Laravel app as a Render Docker web service.
 2. Use Supabase Free Postgres for the production database.
 3. Deploy from GitHub using the included `Dockerfile`.
-4. Set production environment variables in Koyeb.
+4. Set production environment variables in Render.
 5. Let the container run migrations on startup through `docker/entrypoint.sh`.
 
-Required Koyeb environment variables:
+Required Render environment variables:
 
 ```env
 APP_NAME=ApplyTrack
 APP_ENV=production
 APP_KEY=base64:your-generated-key
 APP_DEBUG=false
-APP_URL=https://your-koyeb-app.koyeb.app
+APP_URL=https://your-render-service.onrender.com
 
 DB_CONNECTION=pgsql
 DB_HOST=your-supabase-pooler-host
@@ -158,11 +158,20 @@ CACHE_STORE=database
 QUEUE_CONNECTION=database
 FILESYSTEM_DISK=local
 LOG_CHANNEL=stderr
+PORT=10000
 RUN_MIGRATIONS=true
 RUN_SEEDER=false
 ```
 
 Set `RUN_SEEDER=true` only for the first demo deployment if you want the seeded demo account created automatically. After the first successful seed, set it back to `false` before redeploying.
+
+Render notes:
+
+- Create a **Web Service** from the GitHub repository.
+- Choose **Docker** as the runtime.
+- Use branch `main`.
+- The included Docker entrypoint reads Render's `PORT` variable and points Apache at that port.
+- Use the Supabase session pooler connection values for `DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD`.
 
 Important production note: free app hosts usually have non-persistent local filesystems. For a stronger production setup, attachment files should move to object storage such as Supabase Storage or S3 while keeping metadata in the database.
 
