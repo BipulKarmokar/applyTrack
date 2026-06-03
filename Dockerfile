@@ -20,6 +20,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+COPY --from=php-vendor /app/vendor ./vendor
 RUN npm run build
 
 
